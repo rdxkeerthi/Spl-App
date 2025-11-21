@@ -15,6 +15,7 @@ namespace AIBrowser.Models
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public int InterfaceIndex { get; set; }
+        public Guid InterfaceGuid { get; set; }
         public string IPv4Address { get; set; } = string.Empty;
         public string Gateway { get; set; } = string.Empty;
         public string MacAddress { get; set; } = string.Empty;

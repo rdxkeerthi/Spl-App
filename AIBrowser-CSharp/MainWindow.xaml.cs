@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -83,8 +84,21 @@ namespace AIBrowser
             catch (Exception ex)
             {
                 LoadingOverlay.Visibility = Visibility.Collapsed;
-                ShowStatusBanner($"Failed to initialize: {ex.Message}", true);
-                ShowAdapterSelection();
+                
+                var result = MessageBox.Show(
+                    $"Failed to initialize browser:\n\n{ex.Message}\n\nWould you like to try selecting a different network adapter?",
+                    "Initialization Error",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Error);
+                
+                if (result == MessageBoxResult.Yes)
+                {
+                    ShowAdapterSelection();
+                }
+                else
+                {
+                    Close();
+                }
             }
         }
 
@@ -92,23 +106,23 @@ namespace AIBrowser
         {
             try
             {
-                var env = await CoreWebView2Environment.CreateAsync(null, null, new CoreWebView2EnvironmentOptions
-                {
-                    AdditionalBrowserArguments = "--disable-web-security --disable-features=IsolateOrigins,site-per-process"
-                });
+                // Initialize WebView2 with default environment
+                await WebView.EnsureCoreWebView2Async(null);
 
-                await WebView.EnsureCoreWebView2Async(env);
-
-                // Hook navigation events for URL filtering
+                // Hook navigation events
                 WebView.CoreWebView2.NavigationStarting += CoreWebView2_NavigationStarting;
                 WebView.CoreWebView2.SourceChanged += CoreWebView2_SourceChanged;
 
-                // Disable downloads
+                // Enable downloads for normal browser usage
                 WebView.CoreWebView2.DownloadStarting += (s, e) =>
                 {
-                    e.Cancel = true;
-                    ShowStatusBanner("Downloads are disabled in this browser.", true);
+                    // Allow downloads but show a notification
+                    Dispatcher.Invoke(() => ShowStatusBanner("Download started...", false));
                 };
+                
+                // Enable context menus and dev tools for normal browser experience
+                WebView.CoreWebView2.Settings.AreDefaultContextMenusEnabled = true;
+                WebView.CoreWebView2.Settings.AreDevToolsEnabled = true;
             }
             catch (Exception ex)
             {
@@ -118,20 +132,8 @@ namespace AIBrowser
 
         private void CoreWebView2_NavigationStarting(object? sender, CoreWebView2NavigationStartingEventArgs e)
         {
-            var url = e.Uri;
-
-            // Allow about:blank and data URLs for startup page
-            if (url.StartsWith("about:") || url.StartsWith("data:"))
-            {
-                return;
-            }
-
-            // Check if URL is allowed
-            if (!AppSettings.IsUrlAllowed(url))
-            {
-                e.Cancel = true;
-                ShowBlockedPage(url);
-            }
+            // No URL filtering - allow all websites
+            // Just update the UI if needed
         }
 
         private void CoreWebView2_SourceChanged(object? sender, CoreWebView2SourceChangedEventArgs e)
@@ -139,9 +141,50 @@ namespace AIBrowser
             Dispatcher.Invoke(() =>
             {
                 UrlTextBox.Text = WebView.Source?.ToString() ?? "";
+                
+                // Update navigation buttons
                 BackButton.IsEnabled = WebView.CanGoBack;
                 ForwardButton.IsEnabled = WebView.CanGoForward;
             });
+        }
+
+
+        private void GoButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigateToUrl(UrlTextBox.Text);
+        }
+
+        private void NavigateToUrl(string url)
+        {
+            if (string.IsNullOrWhiteSpace(url)) return;
+
+            // Add http:// if missing and not a special scheme
+            if (!url.StartsWith("http://") && 
+                !url.StartsWith("https://") && 
+                !url.StartsWith("about:") && 
+                !url.StartsWith("data:") &&
+                !url.StartsWith("file:"))
+            {
+                // Check if it looks like a domain or a search query
+                if (url.Contains(".") && !url.Contains(" "))
+                {
+                    url = "https://" + url;
+                }
+                else
+                {
+                    // Search with Google
+                    url = $"https://www.google.com/search?q={Uri.EscapeDataString(url)}";
+                }
+            }
+
+            try
+            {
+                WebView.CoreWebView2.Navigate(url);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Navigation failed: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private async Task ShowStartupPage(NetworkAdapter adapter, string publicIp)
@@ -280,7 +323,11 @@ namespace AIBrowser
                 <a href='https://chatgpt.com' class='site-link'>ChatGPT</a>
                 <a href='https://gemini.google.com' class='site-link'>Gemini</a>
                 <a href='https://claude.ai' class='site-link'>Claude</a>
-                <a href='https://sonnet.ai' class='site-link'>Sonnet</a>
+                <a href='https://perplexity.ai' class='site-link'>Perplexity</a>
+                <a href='https://comet.com' class='site-link'>Comet AI</a>
+                <a href='https://you.com' class='site-link'>You.com</a>
+                <a href='https://poe.com' class='site-link'>Poe</a>
+                <a href='https://chat.mistral.ai' class='site-link'>Mistral</a>
             </div>
         </div>
     </div>
@@ -429,6 +476,23 @@ namespace AIBrowser
             }
         }
 
+        private async void HomeButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (_selectedAdapter != null)
+            {
+                // Get public IP again just to be safe, or reuse if stored
+                // For now, just show the startup page again
+                var publicIp = "Checking..."; 
+                try 
+                {
+                    publicIp = await _bindingEngine.TestConnectionAsync();
+                }
+                catch {}
+                
+                await ShowStartupPage(_selectedAdapter, publicIp);
+            }
+        }
+
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
             if (WebView.CanGoBack)
@@ -455,14 +519,7 @@ namespace AIBrowser
         {
             if (e.Key == Key.Enter)
             {
-                var url = UrlTextBox.Text.Trim();
-
-                if (!url.StartsWith("http://") && !url.StartsWith("https://"))
-                {
-                    url = "https://" + url;
-                }
-
-                WebView.Source = new Uri(url);
+                NavigateToUrl(UrlTextBox.Text);
             }
         }
 

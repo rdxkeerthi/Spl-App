@@ -41,9 +41,11 @@
                 Background="{StaticResource SurfaceBrush}"
                 BorderBrush="{StaticResource BorderBrush}"
                 BorderThickness="0,0,0,1"
-                Padding="12">
+                Padding="16,12"
+                Effect="{StaticResource DropShadowEffect}">
             <Grid>
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/> <!-- Home -->
                     <ColumnDefinition Width="Auto"/> <!-- Back -->
                     <ColumnDefinition Width="Auto"/> <!-- Forward -->
                     <ColumnDefinition Width="Auto"/> <!-- Refresh -->
@@ -51,55 +53,68 @@
                     <ColumnDefinition Width="Auto"/> <!-- Settings -->
                 </Grid.ColumnDefinitions>
 
+                <!-- Home Button -->
+                <Button x:Name="HomeButton" 
+                        Grid.Column="0"
+                        Content="🏠" 
+                        Style="{StaticResource IconButton}"
+                        FontSize="18"
+                        Width="36" Height="36"
+                        Margin="0,0,8,0"
+                        Click="HomeButton_Click"
+                        ToolTip="Home"/>
+
                 <!-- Back Button -->
                 <Button x:Name="BackButton" 
-                        Grid.Column="0"
+                        Grid.Column="1"
                         Content="←" 
                         Style="{StaticResource IconButton}"
-                        FontSize="20"
-                        Width="40" Height="40"
+                        FontSize="18"
+                        Width="36" Height="36"
                         Margin="0,0,4,0"
                         Click="BackButton_Click"
                         ToolTip="Back"/>
 
                 <!-- Forward Button -->
                 <Button x:Name="ForwardButton" 
-                        Grid.Column="1"
+                        Grid.Column="2"
                         Content="→" 
                         Style="{StaticResource IconButton}"
-                        FontSize="20"
-                        Width="40" Height="40"
+                        FontSize="18"
+                        Width="36" Height="36"
                         Margin="0,0,4,0"
                         Click="ForwardButton_Click"
                         ToolTip="Forward"/>
 
                 <!-- Refresh Button -->
                 <Button x:Name="RefreshButton" 
-                        Grid.Column="2"
+                        Grid.Column="3"
                         Content="↻" 
                         Style="{StaticResource IconButton}"
-                        FontSize="20"
-                        Width="40" Height="40"
-                        Margin="0,0,12,0"
+                        FontSize="18"
+                        Width="36" Height="36"
+                        Margin="0,0,16,0"
                         Click="RefreshButton_Click"
                         ToolTip="Refresh"/>
 
                 <!-- URL Bar -->
-                <Border Grid.Column="3" 
+                <Border Grid.Column="4" 
                         Background="{StaticResource BackgroundBrush}"
                         BorderBrush="{StaticResource BorderBrush}"
                         BorderThickness="1"
-                        CornerRadius="20"
-                        Padding="16,0">
+                        CornerRadius="18"
+                        Padding="12,0">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         
                         <TextBlock Grid.Column="0" 
                                    Text="🔒" 
-                                   FontSize="16"
+                                   FontSize="14"
+                                   Foreground="#10B981"
                                    VerticalAlignment="Center"
                                    Margin="0,0,8,0"/>
                         
@@ -109,19 +124,31 @@
                                  BorderThickness="0"
                                  FontSize="14"
                                  VerticalAlignment="Center"
+                                 VerticalContentAlignment="Center"
                                  KeyDown="UrlTextBox_KeyDown"
-                                 Text="about:blank"/>
+                                 Text="about:blank"
+                                 Padding="0,8"/>
+
+                        <Button x:Name="GoButton"
+                                Grid.Column="2"
+                                Content="➜"
+                                Style="{StaticResource IconButton}"
+                                FontSize="14"
+                                Width="30" Height="30"
+                                Margin="4,0,0,0"
+                                Click="GoButton_Click"
+                                ToolTip="Go"/>
                     </Grid>
                 </Border>
 
                 <!-- Settings Button -->
                 <Button x:Name="SettingsButton" 
-                        Grid.Column="4"
+                        Grid.Column="5"
                         Content="⚙" 
                         Style="{StaticResource IconButton}"
-                        FontSize="20"
-                        Width="40" Height="40"
-                        Margin="12,0,0,0"
+                        FontSize="18"
+                        Width="36" Height="36"
+                        Margin="16,0,0,0"
                         Click="SettingsButton_Click"
                         ToolTip="Adapter Settings"/>
             </Grid>

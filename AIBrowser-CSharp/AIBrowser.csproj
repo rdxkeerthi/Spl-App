@@ -7,9 +7,16 @@
     <UseWPF>true</UseWPF>
     <Platforms>x64</Platforms>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <SelfContained>false</SelfContained>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <AssemblyName>AIBrowser</AssemblyName>
     <RootNamespace>AIBrowser</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>AI Browser Team</Authors>
+    <Product>AI Chat Browser</Product>
+    <Description>Secure browser for AI chat platforms with network adapter routing</Description>
   </PropertyGroup>
 
   <ItemGroup>

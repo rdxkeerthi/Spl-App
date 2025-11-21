@@ -53,6 +53,7 @@ namespace AIBrowser.Services
                         Name = iface.Name,
                         Description = iface.Description,
                         InterfaceIndex = ipProps.GetIPv4Properties()?.Index ?? 0,
+                        InterfaceGuid = Guid.TryParse(iface.Id, out var guid) ? guid : Guid.Empty,
                         IPv4Address = ipv4.Address.ToString(),
                         Gateway = gateway,
                         MacAddress = FormatMacAddress(iface.GetPhysicalAddress().ToString()),

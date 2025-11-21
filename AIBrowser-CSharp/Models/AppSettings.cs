@@ -18,11 +18,30 @@ namespace AIBrowser.Models
         /// </summary>
         public static readonly HashSet<string> AllowedDomains = new(StringComparer.OrdinalIgnoreCase)
         {
+            // OpenAI
             "chat.openai.com",
             "chatgpt.com",
+            
+            // Google
             "gemini.google.com",
+            "aistudio.google.com",
+            
+            // Anthropic
             "claude.ai",
+            
+            // Other AI Platforms
             "sonnet.ai",
+            "comet.com",
+            "cometbrowser.com",
+            "comet.ai",
+            "perplexity.ai",
+            "you.com",
+            "poe.com",
+            "character.ai",
+            "huggingface.co",
+            "chat.mistral.ai",
+            
+            // Utility
             "api.ipify.org"  // For public IP detection
         };
 

@@ -118,11 +118,57 @@ namespace AIBrowser.Windows
                 return;
             }
 
-            SelectedAdapter = adapter;
-            _configManager.SaveSelectedAdapter(adapter);
+            // For Wi-Fi adapters, show network selection
+            if (adapter.IsUsb || adapter.Description.ToLower().Contains("wi-fi") || adapter.Description.ToLower().Contains("wireless"))
+            {
+                try
+                {
+                    var networkWindow = new NetworkSelectionWindow(adapter.InterfaceGuid, adapter.DisplayName);
+                    networkWindow.Owner = this;
 
-            DialogResult = true;
-            Close();
+                    if (networkWindow.ShowDialog() == true && networkWindow.NetworkConnected)
+                    {
+                        // Network connected successfully
+                        SelectedAdapter = adapter;
+                        _configManager.SaveSelectedAdapter(adapter);
+                        DialogResult = true;
+                        Close();
+                    }
+                    // If dialog was cancelled, stay on adapter selection
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        $"Unable to scan Wi-Fi networks:\n\n{ex.Message}\n\n" +
+                        "You can still use this adapter if it's already connected to a network.",
+                        "Wi-Fi Scan Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+
+                    // Ask if user wants to proceed anyway
+                    var result = MessageBox.Show(
+                        "Do you want to use this adapter with its current connection?",
+                        "Use Current Connection",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Question);
+
+                    if (result == MessageBoxResult.Yes)
+                    {
+                        SelectedAdapter = adapter;
+                        _configManager.SaveSelectedAdapter(adapter);
+                        DialogResult = true;
+                        Close();
+                    }
+                }
+            }
+            else
+            {
+                // For Ethernet adapters, no network selection needed
+                SelectedAdapter = adapter;
+                _configManager.SaveSelectedAdapter(adapter);
+                DialogResult = true;
+                Close();
+            }
         }
 
         protected override void OnClosed(EventArgs e)

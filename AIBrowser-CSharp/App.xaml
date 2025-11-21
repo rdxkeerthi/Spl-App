@@ -26,6 +26,10 @@
         <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}"/>
         <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
 
+        <!-- Effects -->
+        <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="15" ShadowDepth="2" Direction="270" Color="Black" Opacity="0.1"/>
+        <DropShadowEffect x:Key="SmallShadow" BlurRadius="5" ShadowDepth="1" Direction="270" Color="Black" Opacity="0.1"/>
+
         <!-- Modern Button Style -->
         <Style x:Key="ModernButton" TargetType="Button">
             <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
