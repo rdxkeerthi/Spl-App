@@ -1,0 +1,2 @@
+C:\Users\admin\Downloads\Spl-app\publish\win-x64\UsbOnlyAIBrowser.pdb
+C:\Users\admin\Downloads\Spl-app\publish\win-x64\UsbOnlyAIBrowser.exe

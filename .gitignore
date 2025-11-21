@@ -1,0 +1,43 @@
+# Build directories
+build/
+out/
+cmake-build-*/
+.vs/
+.vscode/
+
+# Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vcxproj.filters
+*.vcxproj.user
+
+# Compiled files
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.ilk
+*.exp
+
+# Dependencies
+packages/
+vcpkg_installed/
+
+# Logs
+*.log
+
+# Configuration
+*.ini
+config.json
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# OS files
+Thumbs.db
+Desktop.ini

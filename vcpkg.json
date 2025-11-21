@@ -1,0 +1,13 @@
+{
+  "name": "network-adapter-router",
+  "version": "1.0.0",
+  "description": "Windows native application for routing traffic through selected USB Wi-Fi adapter",
+  "dependencies": {
+    "curl": {
+      "version": ">=8.0.0",
+      "features": ["ssl", "openssl"]
+    },
+    "openssl": ">=3.0.0",
+    "nlohmann-json": ">=3.11.0"
+  }
+}

@@ -1,0 +1,151 @@
+<Window x:Class="AIBrowser.Windows.AdapterSelectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:AIBrowser.Windows"
+        Title="Select Network Adapter" Height="600" Width="800"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BackgroundBrush}"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <local:BoolToIconConverter x:Key="BoolToIconConverter"/>
+        <local:BoolToStatusColorConverter x:Key="BoolToStatusColorConverter"/>
+    </Window.Resources>
+    
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,24">
+            <TextBlock Text="Select USB Wi-Fi Adapter" 
+                       FontSize="24" 
+                       FontWeight="Bold"
+                       Foreground="{StaticResource TextBrush}"
+                       Margin="0,0,0,8"/>
+            <TextBlock Text="Choose the external USB Wi-Fi adapter to route all browser traffic through." 
+                       FontSize="14"
+                       Foreground="{StaticResource TextSecondaryBrush}"/>
+        </StackPanel>
+
+        <!-- Adapter List -->
+        <Border Grid.Row="1" 
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+            <ListBox x:Name="AdapterListBox" 
+                     BorderThickness="0"
+                     Background="Transparent"
+                     SelectionMode="Single"
+                     SelectionChanged="AdapterListBox_SelectionChanged">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="16" 
+                                Background="Transparent"
+                                BorderBrush="{StaticResource BorderBrush}"
+                                BorderThickness="0,0,0,1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Icon -->
+                                <Border Grid.Column="0" 
+                                        Width="48" Height="48"
+                                        Background="{StaticResource BackgroundBrush}"
+                                        CornerRadius="24"
+                                        Margin="0,0,16,0">
+                                    <TextBlock Text="{Binding IsUsb, Converter={StaticResource BoolToIconConverter}}" 
+                                               FontSize="24"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+
+                                <!-- Info -->
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding DisplayName}" 
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextBrush}"/>
+                                    <TextBlock Margin="0,4,0,0">
+                                        <Run Text="IP: " Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <Run Text="{Binding IPv4Address}" Foreground="{StaticResource TextBrush}" FontWeight="Medium"/>
+                                    </TextBlock>
+                                    <TextBlock Margin="0,2,0,0">
+                                        <Run Text="MAC: " Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <Run Text="{Binding MacAddress}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <!-- Status -->
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                    <Border Background="{Binding IsActive, Converter={StaticResource BoolToStatusColorConverter}}"
+                                            CornerRadius="12"
+                                            Padding="12,6">
+                                        <TextBlock Text="{Binding Status}" 
+                                                   Foreground="White"
+                                                   FontSize="12"
+                                                   FontWeight="Medium"/>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <!-- Test Results -->
+        <Border x:Name="TestResultsPanel" 
+                Grid.Row="2" 
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="16"
+                Margin="0,16,0,0"
+                Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="Connection Test Results" 
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8"/>
+                <TextBlock x:Name="TestResultsText" 
+                           TextWrapping="Wrap"
+                           Foreground="{StaticResource TextSecondaryBrush}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Buttons -->
+        <Grid Grid.Row="3" Margin="0,24,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="TestButton" 
+                    Grid.Column="1"
+                    Content="Test Connection" 
+                    Style="{StaticResource ModernButton}"
+                    Padding="20,10"
+                    Margin="0,0,12,0"
+                    Click="TestButton_Click"
+                    IsEnabled="False"/>
+
+            <Button x:Name="SelectButton" 
+                    Grid.Column="2"
+                    Content="Use This Adapter" 
+                    Style="{StaticResource ModernButton}"
+                    Padding="20,10"
+                    Click="SelectButton_Click"
+                    IsEnabled="False"/>
+        </Grid>
+    </Grid>
+</Window>

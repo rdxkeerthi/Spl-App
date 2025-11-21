@@ -1,0 +1,36 @@
+﻿<Window x:Class="UsbOnlyAIBrowser.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UsbOnlyAIBrowser"
+        mc:Ignorable="d"
+        Title="USB‑Only AI Browser" Height="700" Width="1100" Background="#101015" Foreground="#EEE">
+    <DockPanel>
+        <Border x:Name="ErrorBanner" Background="#aaC62828" Visibility="Collapsed">
+            <DockPanel Margin="10">
+                <TextBlock Text="External Wi‑Fi Dongle Disconnected" VerticalAlignment="Center"/>
+                <Button Content="Change Adapter" Margin="10,0,0,0" Padding="12,4" Click="OnChangeAdapter" DockPanel.Dock="Right"/>
+            </DockPanel>
+        </Border>
+        <ToolBar DockPanel.Dock="Top" Background="#151520">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="BackBtn" Width="32" Height="28" Content="◀" Margin="4" Click="BackBtn_Click"/>
+                <Button x:Name="FwdBtn" Width="32" Height="28" Content="▶" Margin="4" Click="FwdBtn_Click"/>
+                <Button x:Name="RefreshBtn" Width="32" Height="28" Content="⟳" Margin="4" Click="RefreshBtn_Click"/>
+                <TextBox x:Name="AddressBox" Width="650" Height="28" Margin="12,0,0,0" KeyDown="AddressBox_KeyDown"/>
+                <Button Content="Go" Width="48" Height="28" Margin="6,0,0,0" Click="GoBtn_Click"/>
+                <Separator Margin="8,0"/>
+                <Button x:Name="SettingsBtn" Content="⚙" Width="36" Height="28" Click="OnChangeAdapter"/>
+                <Button x:Name="NewTabBtn" Content="+" Width="36" Height="28" Margin="4,0,0,0" Click="NewTabBtn_Click"/>
+            </StackPanel>
+        </ToolBar>
+        <TabControl x:Name="Tabs" Background="#101015">
+            <TabItem Header="Welcome">
+                <Grid>
+                    <TextBlock Text="Loading..." HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
